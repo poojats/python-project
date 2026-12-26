@@ -1,0 +1,54 @@
+import random
+
+choices = ["rock", "paper", "scissors"]
+
+player_score = 0
+computer_score = 0
+
+rounds = 5
+
+for i in range(1, rounds + 1):
+
+    print("\nRound", i)
+
+    player = input("Enter rock, paper, or scissors: ").lower()
+
+    computer = random.choice(choices)
+
+    if player not in choices:
+        print("Invalid choice! Try again.")
+        continue
+
+    print("Player chose:", player)
+    print("Computer chose:", computer)
+
+    if player == computer:
+        print("It's a Tie!")
+
+    elif (player == "rock" and computer == "scissors") or \
+         (player == "paper" and computer == "rock") or \
+         (player == "scissors" and computer == "paper"):
+
+        print("Player Wins!")
+        player_score += 1
+
+    else:
+        print("Computer Wins!")
+        computer_score += 1
+
+    print("Player Score:", player_score)
+    print("Computer Score:", computer_score)
+
+print("\n----- FINAL RESULT -----")
+
+print("Player Score:", player_score)
+print("Computer Score:", computer_score)
+
+if player_score > computer_score:
+    print("Congratulations! Player Wins the Game!")
+
+elif computer_score > player_score:
+    print("Computer Wins the Game!")
+
+else:
+    print("Match Draw!")
